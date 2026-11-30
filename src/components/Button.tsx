@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
   light: 'bg-paper text-ink hover:bg-accent hover:text-paper',
 }
 
-export function buttonClasses(variant: Variant = 'primary', className = '') {
+function buttonClasses(variant: Variant = 'primary', className = '') {
   return `${base} ${variants[variant]} ${className}`
 }
 

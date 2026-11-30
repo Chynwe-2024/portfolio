@@ -15,8 +15,12 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
-  // Close the mobile menu on navigation.
-  useEffect(() => setOpen(false), [pathname])
+  // Close the mobile menu on navigation (adjusting state during render, per React docs).
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)

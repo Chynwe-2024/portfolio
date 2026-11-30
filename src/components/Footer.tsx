@@ -2,8 +2,9 @@ import { ArrowUp } from 'lucide-react'
 import { profile } from '../data/content'
 import { SocialLinks } from './SocialLinks'
 
+const year = new Date().getFullYear()
+
 export function Footer() {
-  const year = new Date().getFullYear()
   return (
     <footer className="bg-night text-paper">
       <div className="container-page flex flex-col gap-8 border-t border-white/10 py-10 md:flex-row md:items-center md:justify-between">
