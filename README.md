@@ -62,7 +62,7 @@ src/
 
 ## Deployment (Vercel)
 
-The site is deployed on Vercel and connected to this GitHub repository. Every push to `main` triggers a production deployment automatically, and other branches get preview deployments.
+The site is deployed to the Vercel project `chinwendu-adiole-portfolio` (https://chinwendu-adiole-portfolio.vercel.app) with the Vercel CLI. The project is not connected to GitHub, so pushing does not deploy. To publish, run `vercel deploy --prod` from the project root. To deploy on every push instead, connect the repository in the Vercel project settings under Git.
 
 `vercel.json` configures:
 
