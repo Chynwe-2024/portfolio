@@ -1,19 +1,17 @@
 # Chinwendu Adiole — Product Design Portfolio
 
-A fast, responsive, accessible portfolio website showcasing Chinwendu Adiole's product design work, including the **LearnFlix** case study.
+Portfolio website for Chinwendu Adiole, UI/UX designer, built from the “🌐 Portfolio” page of the Figma design file.
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Motion · React Hook Form · Lucide icons
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Motion · Lucide icons
 
 ## Features
 
-- Home page with Hero, Featured Work, About, Skills & Tools and Contact sections
-- Case study pages at `/work/:slug`, generated from data
+- Home page from Figma: Hero, About, Selected Work, Process, Services and Contact
+- A page for each project at `/work/:slug`. Projects without a finished case study show a “coming soon” page.
 - Sticky navigation with active-section highlighting and an accessible mobile menu
-- Smooth scrolling to sections, also across pages (e.g. *Back to work*)
-- Contact form with validation (React Hook Form) that opens the visitor's email app, plus a copy-email button
+- Smooth scrolling to sections, also across pages
 - Scroll-reveal animations that respect `prefers-reduced-motion`
-- SEO titles/descriptions per page, semantic HTML, skip link, keyboard and screen-reader support
-- Custom 404 page and SPA rewrites for Vercel
+- Page titles and descriptions per page, semantic HTML, skip link, keyboard and screen-reader support
 
 ## Getting started
 
@@ -21,44 +19,43 @@ Requires Node.js 20+.
 
 ```bash
 npm install
-npm run dev       # start the dev server at http://localhost:5173
-npm run build     # type-check and build for production into dist/
+npm run dev       # dev server at http://localhost:5173
+npm run build     # type-check and build into dist/
 npm run preview   # serve the production build locally
 npm run lint      # lint with oxlint
 ```
 
 ## Editing content
 
-All copy lives in **[`src/data/content.ts`](src/data/content.ts)**:
+- **[`src/data/site.ts`](src/data/site.ts):** profile, email and social links, plus all home page copy
+- **[`src/data/caseStudies/index.ts`](src/data/caseStudies/index.ts):** the project list behind the home cards (`projects`), and `caseStudies`, the finished case studies keyed by slug
+- **[`src/types/caseStudy.ts`](src/types/caseStudy.ts):** the case study data model (hero, snapshot, numbered sections made of blocks)
 
-- `profile`: name, role, email, intro, about text
-- `socials`: paste LinkedIn / Behance / Dribbble URLs; empty links are hidden automatically
-- `skillGroups` and `tools`
-- `projects`: each project automatically gets a card on the home page and a case study page
+[`src/data/caseStudies/silky.ts`](src/data/caseStudies/silky.ts) is a partly extracted case study. It isn't linked from the site yet.
 
-### Adding project images
+Colours and fonts are Tailwind theme tokens in [`src/styles/index.css`](src/styles/index.css). They match the Figma `pf/*` variables: navy, cobalt, coral, ivory, soft-blue and muted.
 
-Put exported images in `public/images/` (WebP recommended, about 1600×1000) and set them on the project:
+### Images
 
-```ts
-cover: '/images/learnflix-cover.webp',
-coverAlt: 'LearnFlix home screen showing featured course and category rows',
+Images live in `public/images/<project>/` as WebP. To convert PNG or JPG exports:
+
+```bash
+node scripts/to-webp.mjs <input-dir> public/images/<project> [maxWidth]
 ```
-
-Without a `cover`, the site shows an illustrated, code-drawn preview of the interface.
 
 ## Project structure
 
 ```
 src/
-├── components/   # Reusable UI: Navbar, Footer, Button, ProjectCard, ProjectMedia, Reveal…
-├── data/         # Site content (content.ts)
+├── assets/icons/ # Arrow and dot icons from Figma
+├── components/   # Navbar, Footer, Button, ProjectCard, SectionLabel, Reveal…
+├── data/         # site.ts (home copy), caseStudies/ (projects + case studies)
 ├── hooks/        # usePageMeta, useActiveSection
 ├── layouts/      # RootLayout (nav, footer, scroll handling)
 ├── pages/        # Home, CaseStudy, NotFound
-├── sections/     # Home page sections: Hero, Work, About, Skills, Contact
-├── styles/       # Global styles and Tailwind theme tokens
-├── types/        # Shared TypeScript types
+├── sections/     # Home sections: Hero, About, Work, Process, Services, Contact
+├── styles/       # Global styles and theme tokens
+├── types/        # Case study data model
 ├── App.tsx       # Router
 └── main.tsx      # Entry point
 ```
@@ -71,6 +68,6 @@ The site is deployed on Vercel and connected to this GitHub repository. Every pu
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- A rewrite of all routes to `index.html` so client-side routes such as `/work/learnflix` work on refresh
+- A rewrite of all routes to `index.html` so client-side routes such as `/work/fundex` work on refresh
 
 To deploy a fork: import the repository at [vercel.com/new](https://vercel.com/new). The Vite preset is detected automatically, and no environment variables are required.

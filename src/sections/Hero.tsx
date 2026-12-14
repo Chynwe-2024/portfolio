@@ -1,64 +1,60 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { motion } from 'motion/react'
-import { ButtonLink } from '../components/Button'
-import { profile } from '../data/content'
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { Button } from '../components/Button'
+import { Reveal } from '../components/Reveal'
+import { hero, mailto } from '../data/site'
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pt-44 lg:pb-28">
-      {/* Soft background accents */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-accent-soft blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 size-[24rem] rounded-full bg-paper-deep blur-3xl" />
+    <section aria-labelledby="hero-title" className="container-page flex flex-col gap-10 pt-6 pb-16 lg:gap-12">
+      <div className="grid gap-8 md:grid-cols-[minmax(0,436fr)_minmax(0,1fr)] lg:grid-cols-[436px_1fr_430px] lg:gap-6">
+        <Reveal className="md:row-span-2 lg:row-span-1">
+          <img
+            src="/images/home/portrait.webp"
+            alt="Portrait of Chinwendu Adiole"
+            width={436}
+            height={520}
+            fetchPriority="high"
+            className="aspect-[436/520] w-full rounded-[20px] object-cover"
+          />
+        </Reveal>
 
-      <div className="container-page relative">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-paper/70 px-4 py-2 text-xs font-semibold sm:text-sm"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-          </span>
-          {profile.availability}
-        </motion.p>
+        <ul className="label flex flex-col gap-1.5 whitespace-nowrap lg:items-center">
+          {hero.index.map((line, i) => (
+            <li key={line} className={i === 0 ? 'text-muted' : 'text-navy'}>
+              {line}
+            </li>
+          ))}
+        </ul>
 
-        <motion.h1
-          id="hero-title"
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.08, ease }}
-          className="mt-8 max-w-5xl font-display text-[clamp(2.9rem,9vw,7.5rem)] leading-[0.95] tracking-tight"
-        >
-          <span className="block text-muted">Hi, I’m {profile.firstName} —</span>
-          <span className="block">
-            a <em className="text-accent">product designer</em> crafting clear, human-centred experiences.
-          </span>
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="mt-10 flex flex-col gap-10 lg:mt-14 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <p className="max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{profile.intro}</p>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/#work">
+        <div className="flex flex-col gap-6 md:justify-end lg:justify-start">
+          <p className="max-w-[430px] text-[19px] leading-[1.5] text-navy">{hero.intro}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button href={mailto}>Email me</Button>
+            <Button to="/#work" variant="outline">
               View my work
-              <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href={`mailto:${profile.email}`} variant="secondary">
-              Get in touch
-              <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
-            </ButtonLink>
+            </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
+
+      <h1
+        id="hero-title"
+        className="font-display text-[clamp(2.75rem,12vw,10.8125rem)] leading-[0.88] font-bold tracking-[-0.05em] text-navy uppercase"
+      >
+        Product <span className="serif-accent text-coral">&amp;</span>
+        <br />
+        UI/UX designer
+      </h1>
+
+      <div className="h-px bg-navy" />
+
+      <ul className="label flex flex-wrap justify-between gap-x-8 gap-y-3 text-navy">
+        {hero.disciplines.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+        <li aria-hidden="true" className="hidden sm:block">
+          ( Scroll ↓ )
+        </li>
+      </ul>
     </section>
   )
 }

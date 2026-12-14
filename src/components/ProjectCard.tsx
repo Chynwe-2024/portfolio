@@ -1,54 +1,34 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { Project } from '../types'
-import { ProjectMedia } from './ProjectMedia'
+import arrowWhite from '../assets/icons/arrow-white.svg'
+import { caseStudies, type ProjectSummary } from '../data/caseStudies'
 
-interface ProjectCardProps {
-  project: Project
-  index: number
-}
-
-export function ProjectCard({ project, index }: ProjectCardProps) {
+/** PF / Project Card: cover art, category, “Name — tagline” and summary. Hover reveals the “View case study” pill. */
+export function ProjectCard({ study }: { study: ProjectSummary }) {
+  const { card } = study
+  const ready = Boolean(caseStudies[study.slug])
   return (
-    <article className="group relative grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-      <div className="lg:col-span-7">
-        <div className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
-          <ProjectMedia project={project} />
-        </div>
-      </div>
-
-      <div className="lg:col-span-5">
-        <p className="eyebrow">
-          {String(index + 1).padStart(2, '0')} — {project.tags.join(' · ')}
-        </p>
-        <h3 className="mt-4 font-display text-5xl leading-none tracking-tight sm:text-6xl">
-          {/* The ::after overlay makes the whole card clickable with a single link. */}
-          <Link to={`/work/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-5 text-lg leading-relaxed text-muted">{project.tagline}</p>
-
-        <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
-          <div>
-            <dt className="text-muted">Role</dt>
-            <dd className="mt-1 font-semibold">{project.role}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Platform</dt>
-            <dd className="mt-1 font-semibold">{project.platform}</dd>
-          </div>
-        </dl>
-
-        <span className="mt-8 inline-flex items-center gap-3 text-sm font-semibold" aria-hidden="true">
-          <span className="border-b border-ink pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent">
-            View case study
-          </span>
-          <span className="grid size-9 place-items-center rounded-full bg-ink text-paper transition-all duration-300 group-hover:rotate-45 group-hover:bg-accent">
-            <ArrowUpRight className="size-4" />
-          </span>
+    <Link to={`/work/${study.slug}`} className="group flex flex-col gap-[18px]">
+      <div
+        className={`relative aspect-[668/520] overflow-hidden rounded-[20px] ${card.background === 'navy' ? 'bg-navy' : 'bg-soft-blue'}`}
+      >
+        <img
+          src={card.cover.src}
+          alt={card.cover.alt}
+          width={card.cover.width}
+          height={card.cover.height}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+        />
+        <span className="absolute bottom-6 left-6 inline-flex translate-y-2 items-center gap-2 rounded-full bg-coral py-3 pr-3.5 pl-[18px] text-[13px] leading-none font-semibold tracking-[0.04em] text-white uppercase opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          {ready ? 'View case study' : 'Case study coming soon'}
+          <img src={arrowWhite} alt="" width={16} height={16} className="size-4" />
         </span>
       </div>
-    </article>
+      <p className="label text-muted">{card.category}</p>
+      <h3 className="font-display text-[clamp(1.5rem,2.1vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-navy transition-colors group-hover:text-cobalt">
+        {study.name} — {study.tagline}
+      </h3>
+      <p className="text-[17px] leading-[1.5] text-muted">{card.summary}</p>
+    </Link>
   )
 }

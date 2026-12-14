@@ -1,20 +1,17 @@
-import { ArrowLeft } from 'lucide-react'
-import { ButtonLink } from '../components/Button'
+import { Button } from '../components/Button'
+import { SectionLabel } from '../components/SectionLabel'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function NotFound() {
   usePageMeta('Page not found')
   return (
-    <section className="container-page flex min-h-[80vh] flex-col items-start justify-center pt-28 pb-20">
-      <p className="eyebrow">Error 404</p>
-      <h1 className="mt-4 font-display text-6xl leading-none sm:text-8xl">
-        This page <em className="text-accent">wandered off.</em>
+    <section className="container-page flex min-h-[70vh] flex-col items-start justify-center gap-8 py-20">
+      <SectionLabel>( Error 404 )</SectionLabel>
+      <h1 className="font-display text-[clamp(3rem,9vw,8rem)] leading-[0.9] font-bold tracking-[-0.045em] text-navy uppercase">
+        This page <span className="serif-accent text-coral">wandered</span> off.
       </h1>
-      <p className="mt-6 max-w-md text-lg text-muted">The page you’re looking for doesn’t exist or has been moved.</p>
-      <ButtonLink to="/" className="mt-10">
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Back home
-      </ButtonLink>
+      <p className="max-w-md text-[17px] leading-[1.5] text-muted">The page you’re looking for doesn’t exist or has been moved.</p>
+      <Button to="/">Back home</Button>
     </section>
   )
 }

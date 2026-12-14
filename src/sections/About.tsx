@@ -1,38 +1,50 @@
+import { Button } from '../components/Button'
 import { Reveal } from '../components/Reveal'
-import { SectionHeading } from '../components/SectionHeading'
-import { profile } from '../data/content'
+import { SectionLabel } from '../components/SectionLabel'
+import { about, profile } from '../data/site'
 
 export function About() {
   return (
-    <section
-      id="about"
-      tabIndex={-1}
-      aria-labelledby="about-title"
-      className="bg-paper-deep py-20 outline-none lg:py-32"
-    >
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <SectionHeading id="about-title" eyebrow="About me" title={<>Design that <em>makes sense</em> to people.</>} />
+    <section id="about" aria-labelledby="about-title" className="container-page pt-20 pb-20 lg:pt-[116px]">
+      <SectionLabel>( About me )</SectionLabel>
+      <h2 id="about-title" className="sr-only">
+        About me
+      </h2>
+
+      <div className="mt-8 grid gap-10 lg:mt-[37px] lg:grid-cols-[437px_1fr] lg:gap-6">
+        <Reveal>
+          <img
+            src="/images/home/about.webp"
+            alt="Chinwendu Adiole at work"
+            width={437}
+            height={500}
+            loading="lazy"
+            className="aspect-[437/500] w-full rounded-[20px] bg-soft-blue object-cover"
+          />
         </Reveal>
 
-        <div className="lg:col-span-7">
-          <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-ink/80">
-            {profile.about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <div className="flex flex-col gap-12 lg:gap-14 lg:pt-14 lg:pl-24">
+          <Reveal>
+            <p className="text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.25] tracking-[-0.014em] text-navy">
+              {about.lead}
+              <span className="text-navy/40">{about.rest}</span>
+            </p>
           </Reveal>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-3">
-            {profile.principles.map((item, i) => (
-              <li key={item.title}>
-                <Reveal delay={0.1 + i * 0.08} className="h-full rounded-2xl border border-ink/10 bg-paper p-6">
-                  <span className="font-display text-3xl text-accent">0{i + 1}</span>
-                  <h3 className="mt-4 font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
-                </Reveal>
-              </li>
+          <dl className="grid gap-6 sm:grid-cols-3">
+            {about.facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse gap-2.5 border-t border-navy pt-5">
+                <dt className="max-w-[250px] text-sm leading-[1.5] text-muted">{fact.label}</dt>
+                <dd className="font-display text-[56px] leading-[0.96] font-bold tracking-[-0.035em] text-cobalt">{fact.value}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <div>
+            <Button href={profile.linkedin.href} variant="outline">
+              Connect on LinkedIn
+            </Button>
+          </div>
         </div>
       </div>
     </section>

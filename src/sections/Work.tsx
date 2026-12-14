@@ -1,28 +1,46 @@
 import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
-import { SectionHeading } from '../components/SectionHeading'
-import { projects } from '../data/content'
+import { SectionLabel } from '../components/SectionLabel'
+import { homeColumns, projects } from '../data/caseStudies'
+import { work } from '../data/site'
+
+const bySlug = (slug: string) => projects.find((c) => c.slug === slug)!
 
 export function Work() {
   return (
-    <section id="work" tabIndex={-1} aria-labelledby="work-title" className="py-20 outline-none lg:py-32">
-      <div className="container-page">
-        <Reveal className="flex flex-col gap-6 border-b border-line pb-10 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading id="work-title" eyebrow="Selected work" title={<>Featured <em>projects</em></>} />
-          <p className="max-w-sm text-muted">
-            A closer look at how I approach problems — from research and structure to the final interface.
-          </p>
-        </Reveal>
+    <section id="work" aria-labelledby="work-title" className="container-page flex flex-col gap-14 pt-28 pb-20 lg:gap-20 lg:pt-40">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-7">
+          <SectionLabel>( Projects )</SectionLabel>
+          <h2 id="work-title" className="display-xl text-navy">
+            Selected
+            <br />
+            Work <span className="serif-accent text-cobalt">({String(projects.length).padStart(2, '0')})</span>
+          </h2>
+        </div>
+        <p className="max-w-[380px] text-[17px] leading-[1.5] text-muted">{work.intro}</p>
+      </div>
 
-        <ul className="mt-14 flex flex-col gap-24 lg:mt-20 lg:gap-32">
-          {projects.map((project, i) => (
-            <li key={project.slug}>
-              <Reveal>
-                <ProjectCard project={project} index={i} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+      {/* Mobile/tablet: a single list in case-study order. Desktop: the staggered two-column grid from Figma. */}
+      <ul className="grid gap-16 md:grid-cols-2 md:gap-x-6 lg:hidden">
+        {projects.map((study) => (
+          <li key={study.slug}>
+            <ProjectCard study={study} />
+          </li>
+        ))}
+      </ul>
+      <div className="hidden gap-6 lg:grid lg:grid-cols-2">
+        {homeColumns.map((column, i) => (
+          <ul key={i} className={`flex flex-col gap-24 ${i === 1 ? 'pt-[220px]' : ''}`}>
+            {column.map((slug) => (
+              <li key={slug}>
+                <Reveal>
+                  <ProjectCard study={bySlug(slug)} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        ))}
       </div>
     </section>
   )

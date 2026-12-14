@@ -1,180 +1,77 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import { ButtonLink } from '../components/Button'
-import { ProjectMedia } from '../components/ProjectMedia'
+import { Button } from '../components/Button'
 import { Reveal } from '../components/Reveal'
-import { profile, projects } from '../data/content'
+import { SectionLabel } from '../components/SectionLabel'
+import { getNextProject, getProject } from '../data/caseStudies'
+import { mailto } from '../data/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
 
+/**
+ * Case study page. The full case study layouts are still being built from Figma,
+ * so for now every project shows its cover, summary and a “coming soon” note.
+ */
 export default function CaseStudy() {
   const { slug } = useParams<{ slug: string }>()
-  const index = projects.findIndex((p) => p.slug === slug)
-  const project = index >= 0 ? projects[index] : undefined
-  usePageMeta(project ? `${project.title} case study` : 'Project not found', project?.summary)
+  const project = getProject(slug)
+  usePageMeta(project ? `${project.name} case study` : 'Project not found', project?.card.summary)
 
   if (!project) return <NotFound />
 
-  const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined
-
-  const facts = [
-    { label: 'Role', value: project.role },
-    { label: 'Platform', value: project.platform },
-    { label: 'Tools', value: project.tools.join(', ') },
-    ...(project.year ? [{ label: 'Year', value: project.year }] : []),
-  ]
+  const next = getNextProject(project.slug)
+  const number = String(project.order).padStart(2, '0')
 
   return (
     <article>
-      {/* Header */}
-      <header className="pt-28 sm:pt-36">
-        <div className="container-page">
-          <Link
-            to="/#work"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
-          >
-            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-            Back to work
-          </Link>
-
-          <Reveal>
-            <p className="eyebrow mt-10">Case study — {project.tags.join(' · ')}</p>
-            <h1 className="mt-5 font-display text-[clamp(3.5rem,12vw,9rem)] leading-[0.9] tracking-tight">
-              {project.title}
-            </h1>
-            <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted sm:text-2xl">{project.tagline}</p>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-8 md:grid-cols-4">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="eyebrow">{f.label}</dt>
-                  <dd className="mt-2 font-semibold">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+      <header className="container-page flex flex-col gap-8 pt-14 pb-14 lg:pt-24 lg:pb-16">
+        <SectionLabel>{`( Case study ${number} / 05 )`}</SectionLabel>
+        <h1 className="font-display text-[clamp(2.75rem,8.3vw,7.5rem)] leading-[0.92] font-bold tracking-[-0.045em] text-navy uppercase">
+          {project.name} — <span className="text-cobalt">{project.tagline}</span>
+        </h1>
+        <p className="max-w-[1000px] text-[clamp(1.25rem,1.8vw,1.625rem)] leading-[1.45] text-navy">{project.card.summary}</p>
+        <p className="label text-muted">{project.card.category}</p>
       </header>
 
-      <div className="container-page mt-12 lg:mt-16">
+      <div className="container-page">
         <Reveal>
-          <ProjectMedia project={project} priority />
+          <img
+            src={project.card.cover.src}
+            alt={project.card.cover.alt}
+            width={project.card.cover.width}
+            height={project.card.cover.height}
+            fetchPriority="high"
+            className={`mx-auto w-full max-w-[1000px] rounded-[20px] ${project.card.background === 'navy' ? 'bg-navy' : 'bg-soft-blue'}`}
+          />
         </Reveal>
       </div>
 
-      {/* Overview */}
-      <section aria-labelledby="overview" className="container-page grid gap-8 py-20 lg:grid-cols-12 lg:py-28">
-        <h2 id="overview" className="eyebrow lg:col-span-4">
-          Overview
-        </h2>
-        <Reveal className="lg:col-span-8">
-          <p className="font-display text-3xl leading-snug sm:text-4xl">{project.summary}</p>
-        </Reveal>
-      </section>
-
-      {/* Content sections */}
-      <div className="container-page flex flex-col gap-20 pb-20 lg:gap-24 lg:pb-28">
-        {project.sections.map((section) => (
-          <section key={section.heading} className="grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-8">
-            <Reveal className="lg:col-span-4">
-              <h2 className="font-display text-4xl leading-tight sm:text-5xl">{section.heading}</h2>
-            </Reveal>
-            <Reveal delay={0.08} className="space-y-5 text-lg leading-relaxed text-ink/80 lg:col-span-8">
-              {section.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              {section.bullets && (
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {section.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 rounded-xl bg-paper-deep p-5 text-base">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Reveal>
-          </section>
-        ))}
-      </div>
-
-      {/* Process */}
-      <section aria-labelledby="process" className="bg-night py-20 text-paper lg:py-28">
-        <div className="container-page">
-          <p className="eyebrow text-paper/60">How I worked</p>
-          <h2 id="process" className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl">
-            Design <em className="text-accent">process</em>
+      <section aria-labelledby="soon-title" className="container-page py-20 lg:py-28">
+        <div className="mx-auto flex max-w-[1000px] flex-col gap-6 rounded-[20px] bg-soft-blue p-8 sm:p-12">
+          <p className="label text-coral">Coming soon</p>
+          <h2 id="soon-title" className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-navy">
+            The full {project.name} case study is on its way.
           </h2>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
-            {project.process.map((step, i) => (
-              <li key={step.title} className="bg-night p-7">
-                <Reveal delay={i * 0.06}>
-                  <span className="font-display text-4xl text-accent">0{i + 1}</span>
-                  <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-paper/65">{step.description}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Learnings */}
-      <section aria-labelledby="learnings" className="container-page grid gap-8 py-20 lg:grid-cols-12 lg:py-28">
-        <div className="lg:col-span-4">
-          <h2 id="learnings" className="font-display text-4xl leading-tight sm:text-5xl">
-            Key learnings
-          </h2>
-        </div>
-        <ol className="space-y-6 lg:col-span-8">
-          {project.learnings.map((l, i) => (
-            <li key={l}>
-              <Reveal delay={i * 0.06} className="flex gap-6 border-b border-line pb-6">
-                <span className="font-display text-2xl text-accent">0{i + 1}</span>
-                <p className="text-lg leading-relaxed text-ink/80">{l}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Footer CTA */}
-      <section className="border-t border-line py-16 lg:py-20">
-        <div className="container-page flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          {next ? (
-            <Link to={`/work/${next.slug}`} className="group">
-              <span className="eyebrow">Next project</span>
-              <span className="mt-2 flex items-center gap-3 font-display text-5xl transition-colors group-hover:text-accent">
-                {next.title}
-                <ArrowRight className="size-8 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
-          ) : (
-            <div>
-              <p className="eyebrow">Like what you see?</p>
-              <p className="mt-2 font-display text-4xl sm:text-5xl">Let’s build something together.</p>
-            </div>
-          )}
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {project.prototypeUrl && (
-              <ButtonLink href={project.prototypeUrl} external variant="secondary">
-                View prototype
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </ButtonLink>
-            )}
-            <ButtonLink to="/#work" variant="secondary">
-              <ArrowLeft className="size-4" aria-hidden="true" />
+          <p className="max-w-[640px] text-[17px] leading-[1.5] text-muted">
+            I’m putting the finishing touches on the write-up: research, flows, design system and final screens. Want a walkthrough
+            in the meantime? I’m happy to share the files.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button href={mailto}>Ask for a walkthrough</Button>
+            <Button to="/#work" variant="outline">
               All work
-            </ButtonLink>
-            <ButtonLink href={`mailto:${profile.email}`}>
-              Get in touch
-              <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
-            </ButtonLink>
+            </Button>
           </div>
         </div>
       </section>
+
+      <Link to={`/work/${next.slug}`} className="group block bg-cobalt text-ivory">
+        <span className="container-page flex flex-col gap-3 py-16 lg:py-20">
+          <span className="label">Next project</span>
+          <span className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1] font-bold tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-1">
+            {next.name} — {next.tagline} →
+          </span>
+        </span>
+      </Link>
     </article>
   )
 }

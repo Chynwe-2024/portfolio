@@ -1,53 +1,72 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import arrowNavy from '../assets/icons/arrow-navy.svg'
+import arrowWhite from '../assets/icons/arrow-white.svg'
 
-type Variant = 'primary' | 'secondary' | 'light'
+type Variant = 'primary' | 'outline' | 'outline-light'
 
-const base =
-  'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60'
-
-const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-paper hover:bg-accent',
-  secondary: 'border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper',
-  light: 'bg-paper text-ink hover:bg-accent hover:text-paper',
-}
-
-function buttonClasses(variant: Variant = 'primary', className = '') {
-  return `${base} ${variants[variant]} ${className}`
-}
-
-interface ButtonLinkProps {
+interface ButtonProps {
+  children: ReactNode
+  variant?: Variant
+  /** Internal route (uses the router) or external/mailto URL. */
   to?: string
   href?: string
-  variant?: Variant
+  onClick?: () => void
   className?: string
-  children: ReactNode
-  external?: boolean
 }
 
-/** A link styled as a button. Uses React Router for internal paths, <a> otherwise. */
-export function ButtonLink({ to, href, variant = 'primary', className = '', children, external }: ButtonLinkProps) {
-  const classes = buttonClasses(variant, className)
+const styles: Record<Variant, string> = {
+  primary: 'bg-cobalt text-white hover:bg-navy',
+  outline: 'border-[1.2px] border-navy text-navy hover:bg-navy hover:text-ivory',
+  'outline-light': 'border-[1.2px] border-ivory text-ivory hover:bg-ivory hover:text-navy',
+}
+
+/** PF / Button: pill with label + diagonal arrow. */
+export function Button({ children, variant = 'primary', to, href, onClick, className = '' }: ButtonProps) {
+  const cls = `group inline-flex shrink-0 items-center gap-2.5 rounded-full py-[15px] pr-5 pl-6 text-[13px] leading-none font-semibold tracking-[0.04em] uppercase transition-colors duration-200 ${styles[variant]} ${className}`
+  const arrow = (
+    <span className="relative size-4 shrink-0" aria-hidden="true">
+      <img
+        src={variant === 'outline' ? arrowNavy : arrowWhite}
+        alt=""
+        width={16}
+        height={16}
+        className="absolute inset-0 size-4 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-0"
+      />
+      <img
+        src={variant === 'outline-light' ? arrowNavy : arrowWhite}
+        alt=""
+        width={16}
+        height={16}
+        className="absolute inset-0 size-4 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+      />
+    </span>
+  )
+  const content = (
+    <>
+      {children}
+      {arrow}
+    </>
+  )
+
   if (to) {
     return (
-      <Link to={to} className={classes}>
-        {children}
+      <Link to={to} className={cls} onClick={onClick}>
+        {content}
       </Link>
     )
   }
+  if (href) {
+    const external = /^https?:/.test(href)
+    return (
+      <a href={href} className={cls} onClick={onClick} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+        {content}
+      </a>
+    )
+  }
   return (
-    <a
-      href={href}
-      className={classes}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {children}
-    </a>
+    <button type="button" className={cls} onClick={onClick}>
+      {content}
+    </button>
   )
-}
-
-type ButtonProps = ComponentPropsWithoutRef<'button'> & { variant?: Variant }
-
-export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
-  return <button className={buttonClasses(variant, className)} {...props} />
 }

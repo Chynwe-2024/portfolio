@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
+/* Design tokens from the Figma “Portfolio” variables (pf/*). */
 @theme {
-  --color-paper: #f5f2ec;
-  --color-paper-deep: #ece7de;
-  --color-ink: #141414;
-  --color-muted: #5c5750;
-  --color-line: #d9d2c7;
-  --color-accent: #c8410b;
-  --color-accent-soft: #f8dfd1;
-  --color-night: #111111;
-  --color-night-soft: #1d1d1d;
+  --color-navy: #172b4d;
+  --color-cobalt: #3159d9;
+  --color-coral: #e87555;
+  --color-ivory: #f6f3ea;
+  --color-soft-blue: #dceaf2;
+  --color-muted: #5a6782;
 
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --shadow-mock: 0 24px 48px -8px #172b4d2e;
 }
 
 @layer base {
@@ -24,23 +25,33 @@
     html { scroll-behavior: auto; }
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-ivory text-navy font-sans antialiased;
     overflow-x: hidden;
   }
-  [id] { scroll-margin-top: 5.5rem; }
-  ::selection { @apply bg-accent text-paper; }
+  [id] { scroll-margin-top: 6rem; }
+  ::selection { @apply bg-cobalt text-ivory; }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-coral);
     outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
 @layer components {
+  /* 40px side padding at 1440, scaling down on small screens. */
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10;
   }
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted;
+  /* Portfolio/Label: Instrument Sans SemiBold 12 / 1.3, 0.08em, uppercase. */
+  .label {
+    @apply font-sans text-xs leading-[1.3] font-semibold tracking-[0.08em] uppercase;
+  }
+  /* Big display headings (SELECTED WORK, etc.): 104px at 1440. */
+  .display-xl {
+    @apply font-display font-bold uppercase leading-[0.92] tracking-[-0.045em];
+    font-size: clamp(3rem, 7.2vw, 6.5rem);
+  }
+  .serif-accent {
+    @apply font-serif font-normal italic;
   }
 }
