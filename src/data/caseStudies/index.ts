@@ -2,13 +2,14 @@ import type { CaseStudy } from '../../types/caseStudy'
 import { chopwell } from './chopwell'
 import { fundex } from './fundex'
 import { learnflix } from './learnflix'
+import { maison } from './maison'
 import { projects } from './projects'
 import { silky } from './silky'
 
 export { projects, type ProjectSummary } from './projects'
 
 /** Finished case studies, keyed by slug. Projects without an entry show a “coming soon” page. */
-export const caseStudies: Partial<Record<string, CaseStudy>> = { chopwell, fundex, learnflix, silky }
+export const caseStudies: Partial<Record<string, CaseStudy>> = { chopwell, fundex, learnflix, maison, silky }
 
 export function getProject(slug: string | undefined) {
   return projects.find((p) => p.slug === slug)

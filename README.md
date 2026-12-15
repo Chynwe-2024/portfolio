@@ -7,7 +7,7 @@ Portfolio website for Chinwendu Adiole, UI/UX designer, built from the “🌐 P
 ## Features
 
 - Home page from Figma: Hero, About, Selected Work, Process, Services and Contact
-- A page for each project at `/work/:slug`. Projects without a finished case study show a “coming soon” page.
+- Full case studies for all five projects (Fundex, LearnFlix, Silky, Chopwell, Maison) at `/work/:slug`. A project added to the list without a case study shows a “coming soon” page.
 - Sticky navigation with active-section highlighting and an accessible mobile menu
 - Smooth scrolling to sections, also across pages
 - Scroll-reveal animations that respect `prefers-reduced-motion`
@@ -31,7 +31,7 @@ npm run lint      # lint with oxlint
 - **[`src/data/caseStudies/index.ts`](src/data/caseStudies/index.ts):** the project list behind the home cards (`projects`), and `caseStudies`, the finished case studies keyed by slug
 - **[`src/types/caseStudy.ts`](src/types/caseStudy.ts):** the case study data model (hero, snapshot, numbered sections made of blocks)
 
-[`src/data/caseStudies/silky.ts`](src/data/caseStudies/silky.ts) is a partly extracted case study. It isn't linked from the site yet.
+Each case study has its own file in [`src/data/caseStudies/`](src/data/caseStudies/), for example `fundex.ts`. Sections are lists of blocks (text, cards, gallery, feature, quote, image, button and more) rendered by [`src/components/caseStudy/`](src/components/caseStudy/). Prototype buttons link to the public Figma prototype (`figma.com/proto/...`), so its share setting must allow anyone with the link.
 
 Colours and fonts are Tailwind theme tokens in [`src/styles/index.css`](src/styles/index.css). They match the Figma `pf/*` variables: navy, cobalt, coral, ivory, soft-blue and muted.
 

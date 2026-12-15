@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import type { Block, CardItem, GalleryItem, Img } from '../../types/caseStudy'
 import { Button } from '../Button'
 import { Reveal } from '../Reveal'
@@ -80,9 +80,17 @@ const galleryCols = {
 /** Full-width soft-blue panel of screens with captions under each. */
 export function Gallery({ items, columns }: { items: GalleryItem[]; columns?: 1 | 2 | 3 | 4 | 5 }) {
   const cols = columns ?? (Math.min(Math.max(items.length, 1), 5) as 1 | 2 | 3 | 4 | 5)
+  // Fewer items than columns (e.g. one phone in a 3-up row): lay out only the filled columns,
+  // in a grid narrowed to their share of the width, so the row sits centred at its intended size.
+  const short = items.length > 0 && items.length < cols
+  const gridCols = short ? galleryCols[items.length as 1 | 2 | 3 | 4] : galleryCols[cols]
   return (
     <div className="rounded-[20px] bg-soft-blue px-5 py-10 sm:px-10 lg:px-[60px] lg:py-16">
-      <ul className={`mx-auto grid items-start gap-x-8 gap-y-12 ${galleryCols[cols]} ${cols <= 3 && items.length < 4 ? 'max-w-[1040px]' : ''}`}>
+      <div className={`mx-auto ${cols <= 3 && items.length < 4 ? 'max-w-[1040px]' : ''}`}>
+      <ul
+        className={`mx-auto grid items-start gap-x-8 gap-y-12 ${gridCols} ${short ? 'md:max-w-[calc((100%+2rem)*var(--fill)-2rem)]' : ''}`}
+        style={short ? ({ '--fill': items.length / cols } as CSSProperties) : undefined}
+      >
         {items.map((item) => (
           <li key={item.image.src}>
             <figure className="flex flex-col items-center gap-4">
@@ -96,6 +104,7 @@ export function Gallery({ items, columns }: { items: GalleryItem[]; columns?: 1 
           </li>
         ))}
       </ul>
+      </div>
     </div>
   )
 }
