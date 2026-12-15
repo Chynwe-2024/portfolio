@@ -1,29 +1,12 @@
 import type { CaseStudy } from '../../types/caseStudy'
+import { projectSummary } from './projects'
 
 // Source: Figma FHfIDGooYoPTiU40KGf14g, frame 235:214 (“Case Study — Silky”).
-// INCOMPLETE: the Figma MCP rate limit was hit mid-extraction. Section 08’s title
-// (node 235:427) and sections 09–13 (nodes 235:575, 235:620, 235:652, 235:674, 235:695)
-// still need their copy and images pulled from Figma.
 
 export const silky: CaseStudy = {
-  slug: 'silky',
-  order: 3,
-  name: 'Silky Hodgepodge',
-  tagline: 'Sharp is the new loud',
+  ...projectSummary('silky'),
   valueProp:
     'A bold menswear storefront that sells business clothing through weekly drops — editorial enough to excite, simple enough to buy in a few clicks.',
-  card: {
-    category: 'Fashion · E-commerce',
-    summary:
-      'A bold menswear storefront built around Friday drops: catalogue, product detail, lookbook and a friction-light checkout.',
-    cover: {
-      src: '/images/silky/cover.webp',
-      alt: 'Silky Hodgepodge storefront home page with the “Sharp is the new loud” headline beside a model in a dark green double-breasted suit and red tie',
-      width: 668,
-      height: 520,
-    },
-    background: 'soft-blue',
-  },
   hero: {
     image: {
       src: '/images/silky/hero-storefront-home.webp',
@@ -32,6 +15,7 @@ export const silky: CaseStudy = {
       height: 741,
     },
     background: '#dceaf2',
+    frame: 'browser',
   },
   snapshot: {
     projectType: 'Fashion · E-commerce',
@@ -89,6 +73,7 @@ export const silky: CaseStudy = {
       number: '04',
       label: 'Research & discovery',
       title: 'What I needed to learn.',
+      tone: 'soft',
       blocks: [
         {
           type: 'text',
@@ -98,7 +83,7 @@ export const silky: CaseStudy = {
         {
           type: 'cards',
           label: 'Working assumptions that shaped the design',
-          variant: 'soft',
+          variant: 'white',
           items: [
             {
               title: 'Fit help removes hesitation',
@@ -119,7 +104,7 @@ export const silky: CaseStudy = {
     {
       number: '05',
       label: 'Defining the solution',
-      title: 'TODO: section title from Figma node 235:308',
+      title: 'Brand-led, purchase-easy.',
       blocks: [
         {
           type: 'quote',
@@ -163,17 +148,16 @@ export const silky: CaseStudy = {
             },
           ],
         },
-        // TODO: user flow diagram (Figma 235:382, 1248×1223) not exported — rate limit.
-        // Intended block:
-        // {
-        //   type: 'gallery',
-        //   label: 'User flow — browse to purchase',
-        //   columns: 1,
-        //   items: [{
-        //     image: { src: '/images/silky/user-flow-browse-to-purchase.webp', alt: '…', width: 1248, height: 1223 },
-        //     caption: 'How a shopper moves from the landing page to a confirmed order: browsing by category or search, choosing a size, adding to bag, then shipping and payment — with sign-in as an optional branch.',
-        //   }],
-        // },
+        {
+          type: 'image',
+          image: {
+            src: '/images/silky/user-flow-browse-to-purchase.webp',
+            alt: 'User journey diagram titled “From first scroll to “order confirmed”.” in three rows of step cards: Discover & decide (landing page, catalogue, product detail, added to bag, bag), Identify — choose one (sign in, create account, guest checkout) and Pay & retain (shipping, payment, confirmation, my account), each card naming its conversion lever and linked screen, with the handwritten note “one primary action per screen”',
+            width: 1248,
+            height: 1223,
+          },
+          panel: false,
+        },
       ],
     },
     {
@@ -197,6 +181,7 @@ export const silky: CaseStudy = {
                 height: 430,
               },
               caption: 'Sign in — default state.',
+              frame: 'browser',
             },
             {
               image: {
@@ -206,6 +191,7 @@ export const silky: CaseStudy = {
                 height: 430,
               },
               caption: 'Sign in — error state with inline explanation and recovery link.',
+              frame: 'browser',
             },
           ],
         },
@@ -221,14 +207,22 @@ export const silky: CaseStudy = {
           type: 'text',
           text: 'Big condensed headlines, an italic serif and handwritten notes give the brand its loud, editorial voice, while the interface itself stays quiet: cream backgrounds, deep green actions and a restrained grid let the clothes lead. The design system covers colour, type, buttons, product cards, form fields and overlays, so every page shares the same rhythm.',
         },
-        // TODO: design-system sheet (Figma 235:421, 820×3327) not exported — rate limit.
-        // Intended block: { type: 'image', image: { src: '/images/silky/design-system.webp', alt: '…', width: 820, height: 3327 } }
+        {
+          type: 'image',
+          image: {
+            src: '/images/silky/design-system.webp',
+            alt: 'Silky Hodgepodge design system sheet “Sharp is the new loud.”: three brand principles, the colour palette anchored by Silk Green with cream, deep blue, cherry red, sky blue, butter yellow and soft pink plus contrast pairings, a type scale from Anton “DRESS LOUD” and Bodoni Moda italics to DM Sans and Caveat script, a 12-column grid with breakpoints and spacing scale, image direction photos with do’s and don’ts, and collage devices such as the highlighter loop, stylist’s note, tape and polaroid, and marquee',
+            width: 820,
+            height: 3327,
+          },
+          panel: false,
+        },
       ],
     },
     {
       number: '08',
       label: 'Final design & key features',
-      title: 'TODO: section title from Figma node 235:427',
+      title: 'The experience, feature by feature.',
       blocks: [
         {
           type: 'feature',
@@ -262,6 +256,7 @@ export const silky: CaseStudy = {
                 height: 904,
               },
               caption: 'Catalogue — product listing',
+              frame: 'browser',
             },
             {
               image: {
@@ -271,6 +266,7 @@ export const silky: CaseStudy = {
                 height: 904,
               },
               caption: 'Search results — “green suit”',
+              frame: 'browser',
             },
             {
               image: {
@@ -280,6 +276,7 @@ export const silky: CaseStudy = {
                 height: 805,
               },
               caption: 'Category — suits & blazers',
+              frame: 'browser',
             },
           ],
         },
@@ -315,6 +312,7 @@ export const silky: CaseStudy = {
                 height: 1734,
               },
               caption: 'Product detail — The Verdant Suit (full page)',
+              frame: 'browser',
             },
             {
               image: {
@@ -324,6 +322,7 @@ export const silky: CaseStudy = {
                 height: 430,
               },
               caption: 'Size guide overlay',
+              frame: 'browser',
             },
             {
               image: {
@@ -333,6 +332,7 @@ export const silky: CaseStudy = {
                 height: 430,
               },
               caption: 'Added to bag — confirmation toast',
+              frame: 'browser',
             },
           ],
         },
@@ -368,6 +368,7 @@ export const silky: CaseStudy = {
                 height: 987,
               },
               caption: 'Shopping bag',
+              frame: 'browser',
             },
             {
               image: {
@@ -377,6 +378,7 @@ export const silky: CaseStudy = {
                 height: 726,
               },
               caption: 'Checkout — shipping',
+              frame: 'browser',
             },
             {
               image: {
@@ -386,6 +388,7 @@ export const silky: CaseStudy = {
                 height: 703,
               },
               caption: 'Checkout — payment',
+              frame: 'browser',
             },
             {
               image: {
@@ -395,13 +398,174 @@ export const silky: CaseStudy = {
                 height: 1224,
               },
               caption: 'Order confirmation',
+              frame: 'browser',
             },
           ],
         },
       ],
     },
-    // TODO: sections 09 More screens (235:575), 10 Interaction & prototyping (235:620, includes a
-    // prototype button 235:628), 11 Validation plan (235:652), 12 Outcomes & impact (235:674) and
-    // 13 Reflection & learnings (235:695) — not extracted (Figma MCP rate limit).
+    {
+      number: '09',
+      label: 'More screens',
+      title: 'Every section, in full.',
+      tone: 'soft',
+      blocks: [
+        {
+          type: 'text',
+          text: 'More of the storefront in full — the landing page, brand story, category pages and the shopper’s account.',
+        },
+        {
+          type: 'gallery',
+          columns: 4,
+          items: [
+            {
+              image: {
+                src: '/images/silky/home-landing-page.webp',
+                alt: 'Full-length home page in a browser window: the “Sharp is the new loud.” hero, a red drop marquee, a “Just landed” edit, most-wanted products, a lookbook band, brand promises, the story teaser, a full-catalogue banner, a contact form and the green footer',
+                width: 389,
+                height: 2028,
+              },
+              caption: 'Home — landing page',
+            },
+            {
+              image: {
+                src: '/images/silky/about-us-brand-story.webp',
+                alt: 'About us page in a browser window: the “Quick to arrive. Made to last.” headline with a polaroid, a tailor cutting cloth, the brand story, key numbers on green, three brand values and a timeline, ending with a “Look sharp by Friday.” call to action',
+                width: 389,
+                height: 1426,
+              },
+              caption: 'About us — the brand story',
+            },
+            {
+              image: {
+                src: '/images/silky/category-shirts.webp',
+                alt: 'Shirts category page in a browser window with a header image, category chips, a filter sidebar for size, fit and colour, a grid of shirts and a green “Any 3 shirts = $150” promo tile',
+                width: 389,
+                height: 872,
+              },
+              caption: 'Category — shirts',
+            },
+            {
+              image: {
+                src: '/images/silky/my-account-overview.webp',
+                alt: 'My account overview in a browser window: “Good morning, James.” with an order in progress, the saved fit profile 40R · Slim, a 379-point rewards balance and saved-for-later items',
+                width: 389,
+                height: 737,
+              },
+              caption: 'My account — overview',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      number: '10',
+      label: 'Interaction & prototyping',
+      title: 'Every action gets an answer.',
+      blocks: [
+        {
+          type: 'text',
+          text: 'The prototype connects the full browse-to-purchase flow, including overlays: mini-cart drawer, sort menu, size guide and toasts for “added to bag”, “subscribed”, “link copied” and “message sent”. Each action produces visible feedback on the same page.',
+        },
+        {
+          type: 'button',
+          label: 'Open the interactive prototype in Figma',
+          href: 'https://www.figma.com/design/FHfIDGooYoPTiU40KGf14g?node-id=94-3554',
+        },
+        {
+          type: 'gallery',
+          columns: 2,
+          items: [
+            {
+              image: {
+                src: '/images/silky/sort-menu-overlay.webp',
+                alt: 'Sort menu overlay in a browser window with the options Newest first (selected), Bestsellers, Price: low to high and Price: high to low',
+                width: 604,
+                height: 497,
+              },
+              caption: '1. Sort menu overlay',
+            },
+            {
+              image: {
+                src: '/images/silky/mini-cart-drawer.webp',
+                alt: 'Mini-cart drawer sliding over a product page in a browser window: “Your bag (2)” confirms the Verdant Suit was added, lists two items, suggests a matching silk tie and square, and shows the $318.00 subtotal with checkout and view-bag buttons',
+                width: 604,
+                height: 497,
+              },
+              caption: '2. Mini-cart drawer after adding to bag',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      number: '11',
+      label: 'Validation plan',
+      title: 'How I’d validate it.',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Task-based sessions with business-clothing shoppers will show whether they can find, size and buy an item without hesitation.',
+        },
+        {
+          type: 'cards',
+          label: 'Planned test tasks',
+          variant: 'soft',
+          items: [
+            {
+              title: 'Find a specific item',
+              text: 'Can shoppers locate a green suit through search or categories?',
+            },
+            {
+              title: 'Choose a size',
+              text: 'Does the size guide help shoppers pick their size with confidence?',
+            },
+            {
+              title: 'Complete checkout',
+              text: 'Can shoppers go from bag to order confirmation without hesitation or errors?',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      number: '12',
+      label: 'Outcomes & impact',
+      title: 'What success should look like.',
+      tone: 'navy',
+      blocks: [
+        {
+          type: 'cards',
+          label: 'Intended impact',
+          variant: 'outline',
+          items: [
+            {
+              title: 'Lower cart abandonment',
+              text: 'Transparent totals and a short checkout should reduce drop-off between bag and payment.',
+            },
+            {
+              title: 'Fewer size-related returns',
+              text: 'An in-context size guide should help shoppers choose correctly the first time.',
+            },
+            {
+              title: 'Stronger brand recall',
+              text: 'Distinctive editorial art direction should make the store memorable and drops feel like events.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      number: '13',
+      label: 'Reflection & learnings',
+      title: 'What I’d carry forward.',
+      blocks: [
+        {
+          type: 'text',
+          size: 'lead',
+          text: 'This project showed me how a loud brand and a quiet interface can coexist: the personality lives in the imagery and headlines, while navigation, forms and feedback stay predictable. Next, I would design the mobile checkout in detail, test the size guide with real measurements, and explore saved outfits to increase average order value.',
+        },
+      ],
+    },
   ],
 }
