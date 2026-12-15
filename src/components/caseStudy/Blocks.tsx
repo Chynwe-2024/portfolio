@@ -211,8 +211,14 @@ export function BlockView({ block, tone }: { block: Block; tone: Tone }) {
         <Reveal>
           <figure className="flex flex-col gap-4">
             <div className={block.panel ? 'rounded-[20px] bg-soft-blue p-5 sm:p-10 lg:p-[60px]' : ''}>
-              <Picture image={block.image} className="mx-auto w-full rounded-[12px]" />
+              {/* Large collages get small on phones, so the image opens full size in a new tab. */}
+              <a href={block.image.src} target="_blank" rel="noreferrer" className="block cursor-zoom-in" aria-label={`${block.image.alt} (open full size)`}>
+                <Picture image={block.image} className="mx-auto w-full rounded-[12px]" />
+              </a>
             </div>
+            <p className={`label md:hidden ${onNavy ? 'text-ivory/70' : 'text-muted'}`} aria-hidden="true">
+              Tap image to view full size
+            </p>
             {block.caption && <figcaption className={`text-sm leading-[1.5] ${onNavy ? 'text-ivory/80' : 'text-muted'}`}>{block.caption}</figcaption>}
           </figure>
         </Reveal>
