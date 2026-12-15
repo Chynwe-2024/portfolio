@@ -1,35 +1,37 @@
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { CaseStudyView } from '../components/caseStudy/CaseStudyView'
 import { Reveal } from '../components/Reveal'
 import { SectionLabel } from '../components/SectionLabel'
-import { getNextProject, getProject } from '../data/caseStudies'
+import { caseStudies, getNextProject, getProject, projects, type ProjectSummary } from '../data/caseStudies'
 import { mailto } from '../data/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
 
-/**
- * Case study page. The full case study layouts are still being built from Figma,
- * so for now every project shows its cover, summary and a “coming soon” note.
- */
 export default function CaseStudy() {
   const { slug } = useParams<{ slug: string }>()
   const project = getProject(slug)
-  usePageMeta(project ? `${project.name} case study` : 'Project not found', project?.card.summary)
+  const study = slug ? caseStudies[slug] : undefined
+  usePageMeta(project ? `${project.name} case study` : 'Project not found', study?.valueProp ?? project?.card.summary)
 
   if (!project) return <NotFound />
-
   const next = getNextProject(project.slug)
-  const number = String(project.order).padStart(2, '0')
 
+  if (study) return <CaseStudyView key={study.slug} study={study} next={next} total={projects.length} />
+  return <ComingSoon project={project} next={next} />
+}
+
+/** Shown for projects whose full case study hasn't been published yet. */
+function ComingSoon({ project, next }: { project: ProjectSummary; next: ProjectSummary }) {
+  const number = String(project.order).padStart(2, '0')
   return (
     <article>
       <header className="container-page flex flex-col gap-8 pt-14 pb-14 lg:pt-24 lg:pb-16">
-        <SectionLabel>{`( Case study ${number} / 05 )`}</SectionLabel>
-        <h1 className="font-display text-[clamp(2.75rem,8.3vw,7.5rem)] leading-[0.92] font-bold tracking-[-0.045em] text-navy uppercase">
-          {project.name} — <span className="text-cobalt">{project.tagline}</span>
+        <SectionLabel>{`( Case study ${number} / ${String(projects.length).padStart(2, '0')} )`}</SectionLabel>
+        <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.96] font-bold tracking-[-0.035em] text-navy uppercase">
+          {project.name} <span className="text-cobalt">— {project.tagline}</span>
         </h1>
-        <p className="max-w-[1000px] text-[clamp(1.25rem,1.8vw,1.625rem)] leading-[1.45] text-navy">{project.card.summary}</p>
-        <p className="label text-muted">{project.card.category}</p>
+        <p className="max-w-[1000px] text-[clamp(1.25rem,2.1vw,1.875rem)] leading-[1.25] text-navy">{project.card.summary}</p>
       </header>
 
       <div className="container-page">
@@ -64,14 +66,14 @@ export default function CaseStudy() {
         </div>
       </section>
 
-      <Link to={`/work/${next.slug}`} className="group block bg-cobalt text-ivory">
-        <span className="container-page flex flex-col gap-3 py-16 lg:py-20">
-          <span className="label">Next project</span>
-          <span className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1] font-bold tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-1">
-            {next.name} — {next.tagline} →
-          </span>
-        </span>
-      </Link>
+      <section aria-label="Next project" className="bg-cobalt text-ivory">
+        <div className="container-page flex flex-col gap-4 py-16 lg:py-20">
+          <p className="label">Next project →</p>
+          <Link to={`/work/${next.slug}`} className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1] font-bold tracking-[-0.03em] hover:underline">
+            {next.name} — {next.tagline}
+          </Link>
+        </div>
+      </section>
     </article>
   )
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import arrowNavy from '../assets/icons/arrow-navy.svg'
 import arrowWhite from '../assets/icons/arrow-white.svg'
 
-type Variant = 'primary' | 'outline' | 'outline-light'
+type Variant = 'primary' | 'outline' | 'outline-light' | 'light'
 
 interface ButtonProps {
   children: ReactNode
@@ -19,6 +19,7 @@ const styles: Record<Variant, string> = {
   primary: 'bg-cobalt text-white hover:bg-navy',
   outline: 'border-[1.2px] border-navy text-navy hover:bg-navy hover:text-ivory',
   'outline-light': 'border-[1.2px] border-ivory text-ivory hover:bg-ivory hover:text-navy',
+  light: 'bg-white text-navy hover:bg-navy hover:text-ivory',
 }
 
 /** PF / Button: pill with label + diagonal arrow. */
@@ -27,7 +28,7 @@ export function Button({ children, variant = 'primary', to, href, onClick, class
   const arrow = (
     <span className="relative size-4 shrink-0" aria-hidden="true">
       <img
-        src={variant === 'outline' ? arrowNavy : arrowWhite}
+        src={variant === 'outline' || variant === 'light' ? arrowNavy : arrowWhite}
         alt=""
         width={16}
         height={16}

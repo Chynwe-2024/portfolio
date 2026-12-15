@@ -21,6 +21,8 @@ export interface Tool {
 export interface GalleryItem {
   image: Img
   caption?: string
+  /** Draw a browser window around the image (for exports that are just the page, without the mockup chrome). */
+  frame?: 'browser'
 }
 
 export interface CardItem {
@@ -36,21 +38,24 @@ export interface FeatureNote {
 }
 
 export type Block =
-  /** Paragraph(s), optionally preceded by a coral label. Indented to the content column. */
-  | { type: 'text'; label?: string; text: string | string[] }
+  /**
+   * Paragraph(s), optionally preceded by a coral label. Indented to the content column.
+   * size: body = 17px muted (default) · lead = 26px navy (e.g. “Research objective”).
+   */
+  | { type: 'text'; label?: string; text: string | string[]; size?: 'body' | 'lead' }
   /** Large italic serif quote, e.g. the “How might we…” statement. */
   | { type: 'quote'; label?: string; text: string }
   /** Side-by-side titled paragraphs, e.g. “The challenge / The opportunity”. */
   | { type: 'columns'; items: CardItem[] }
   /**
    * Numbered cards (01, 02, 03 are added automatically).
-   * soft = soft-blue fill · navy = navy fill · outline = ivory outline (for navy sections)
+   * soft = soft-blue fill · white = white fill (for soft-blue sections) · navy = navy fill · outline = ivory outline (for navy sections)
    */
-  | { type: 'cards'; label?: string; variant: 'soft' | 'navy' | 'outline'; items: CardItem[] }
+  | { type: 'cards'; label?: string; variant: 'soft' | 'white' | 'navy' | 'outline'; items: CardItem[] }
   /** Full-width information-architecture rows: a name followed by pill steps joined by arrows. */
   | { type: 'flows'; label?: string; flows: { name: string; steps: string[] }[] }
-  /** Full-width soft-blue panel of screens laid out in a masonry grid. */
-  | { type: 'gallery'; label?: string; columns?: 1 | 2; items: GalleryItem[] }
+  /** Full-width soft-blue panel of screens. columns = items per row on desktop (default: one row of up to 5). */
+  | { type: 'gallery'; label?: string; columns?: 1 | 2 | 3 | 4 | 5; items: GalleryItem[] }
   /** A single full-width visual (e.g. design-system sheet), optionally inside the soft-blue panel. */
   | { type: 'image'; image: Img; caption?: string; panel?: boolean }
   /** “Feature 0X” block: title + labelled notes, followed by a gallery of screens. */
@@ -65,8 +70,8 @@ export interface CaseStudySection {
   label: string
   /** Large section heading. */
   title: string
-  /** Background: ivory (default) or navy (e.g. “Outcomes & impact”). */
-  tone?: 'light' | 'navy'
+  /** Background: ivory (default), soft blue (e.g. “Research & discovery”) or navy (e.g. “Outcomes & impact”). */
+  tone?: 'light' | 'soft' | 'navy'
   blocks: Block[]
 }
 
@@ -89,7 +94,8 @@ export interface CaseStudy {
     background: 'navy' | 'soft-blue'
   }
   /** Large mockup under the hero, shown on a coloured band. */
-  hero: { image: Img; background: string }
+  /** frame: 'browser' when the image is the bare page and should be shown in a browser window on the band. */
+  hero: { image: Img; background: string; frame?: 'browser' }
   snapshot: {
     projectType: string
     role: string
