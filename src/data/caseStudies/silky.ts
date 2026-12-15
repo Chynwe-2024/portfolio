@@ -470,7 +470,7 @@ export const silky: CaseStudy = {
         {
           type: 'button',
           label: 'Open the interactive prototype in Figma',
-          href: 'https://www.figma.com/design/FHfIDGooYoPTiU40KGf14g?node-id=94-3554',
+          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g?node-id=94-3554&starting-point-node-id=94%3A3554',
         },
         {
           type: 'gallery',

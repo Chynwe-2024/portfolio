@@ -410,7 +410,7 @@ export const fundex: CaseStudy = {
         {
           type: 'button',
           label: 'Open the interactive prototype in Figma',
-          href: 'https://www.figma.com/design/FHfIDGooYoPTiU40KGf14g?node-id=175-98',
+          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g?node-id=175-98&starting-point-node-id=175%3A98',
         },
         {
           type: 'gallery',
