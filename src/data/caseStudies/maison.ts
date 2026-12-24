@@ -681,7 +681,7 @@ export const maison: CaseStudy = {
         {
           type: 'button',
           label: 'Open the interactive prototype in Figma',
-          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g/LearnFlix-%E2%80%94-Website---Product-Design?node-id=183-18633&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=183%3A18633',
+          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g/LearnFlix-%E2%80%94-Website---Product-Design?node-id=183-18490&scaling=min-zoom&content-scaling=fixed&page-id=183%3A4323&starting-point-node-id=183%3A18490&show-proto-sidebar=1',
         },
         {
           type: 'gallery',
