@@ -8,7 +8,7 @@ type Variant = 'primary' | 'outline' | 'outline-light' | 'light'
 interface ButtonProps {
   children: ReactNode
   variant?: Variant
-  /** Internal route (uses the router) or external/mailto URL. */
+  /** Internal route (uses the router) or external URL (opens in a new tab). */
   to?: string
   href?: string
   onClick?: () => void

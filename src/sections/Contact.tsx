@@ -1,7 +1,7 @@
 import arrowNavyLg from '../assets/icons/arrow-navy-lg.svg'
 import { Reveal } from '../components/Reveal'
 import { SectionLabel } from '../components/SectionLabel'
-import { contactOptions, mailto, profile } from '../data/site'
+import { contactOptions, emailHref, profile } from '../data/site'
 
 export function Contact() {
   return (
@@ -19,7 +19,9 @@ export function Contact() {
         </h2>
 
         <a
-          href={mailto}
+          href={emailHref}
+          target="_blank"
+          rel="noreferrer"
           className="w-fit font-display text-[clamp(1.5rem,4.45vw,4rem)] leading-[0.96] font-bold tracking-[-0.035em] break-all underline decoration-from-font underline-offset-[0.12em] hover:text-coral sm:break-normal"
         >
           {profile.email} ↗

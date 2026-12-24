@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { mailto, navItems, profile } from '../data/site'
+import { emailHref, navItems, profile } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Button } from './Button'
 
@@ -94,10 +94,10 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <a href={mailto} className="text-sm leading-[1.5] text-navy underline underline-offset-2 hover:text-cobalt xl:inline hidden">
+          <a href={emailHref} target="_blank" rel="noreferrer" className="text-sm leading-[1.5] text-navy underline underline-offset-2 hover:text-cobalt xl:inline hidden">
             {profile.email}
           </a>
-          <Button href={mailto}>Let’s talk</Button>
+          <Button href={emailHref}>Let’s talk</Button>
         </div>
 
         <button
@@ -144,7 +144,7 @@ export function Navbar() {
               ))}
             </ul>
             <div className="container-page pt-8 pb-10">
-              <Button href={mailto} className="w-full justify-center">
+              <Button href={emailHref} className="w-full justify-center">
                 Let’s talk
               </Button>
             </div>

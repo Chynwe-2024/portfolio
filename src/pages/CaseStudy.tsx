@@ -4,7 +4,7 @@ import { CaseStudyView } from '../components/caseStudy/CaseStudyView'
 import { Reveal } from '../components/Reveal'
 import { SectionLabel } from '../components/SectionLabel'
 import { caseStudies, getNextProject, getProject, projects, type ProjectSummary } from '../data/caseStudies'
-import { mailto } from '../data/site'
+import { emailHref } from '../data/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
 
@@ -58,7 +58,7 @@ function ComingSoon({ project, next }: { project: ProjectSummary; next: ProjectS
             in the meantime? I’m happy to share the files.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button href={mailto}>Ask for a walkthrough</Button>
+            <Button href={emailHref}>Ask for a walkthrough</Button>
             <Button to="/#work" variant="outline">
               All work
             </Button>

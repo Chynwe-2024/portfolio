@@ -1,6 +1,6 @@
 import { Button } from '../components/Button'
 import { Reveal } from '../components/Reveal'
-import { hero, mailto } from '../data/site'
+import { hero, emailHref } from '../data/site'
 
 export function Hero() {
   return (
@@ -28,7 +28,7 @@ export function Hero() {
         <div className="flex flex-col gap-6 md:justify-end lg:justify-start">
           <p className="max-w-[430px] text-[19px] leading-[1.5] text-navy">{hero.intro}</p>
           <div className="flex flex-wrap gap-3">
-            <Button href={mailto}>Email me</Button>
+            <Button href={emailHref}>Email me</Button>
             <Button to="/#work" variant="outline">
               View my work
             </Button>

@@ -9,7 +9,11 @@ export const profile = {
   instagram: { label: '@chynwelucy', href: 'https://www.instagram.com/chynwelucy' },
 }
 
-export const mailto = `mailto:${profile.email}`
+/**
+ * Email buttons open a Gmail compose window addressed to the profile email, in a new tab.
+ * A plain mailto: link does nothing visible on computers without an email app set up.
+ */
+export const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`
 
 /** Home page sections, in page order. `id` is the section's anchor. */
 export const navItems = [
@@ -88,7 +92,7 @@ export const services = {
 }
 
 export const contactOptions = [
-  { label: 'Email', title: 'Send me an email', detail: profile.email, href: mailto },
+  { label: 'Email', title: 'Send me an email', detail: profile.email, href: emailHref },
   { label: 'LinkedIn', title: 'Connect on LinkedIn', detail: profile.linkedin.label, href: profile.linkedin.href },
   { label: 'Instagram', title: 'Follow on Instagram', detail: profile.instagram.label, href: profile.instagram.href },
 ]

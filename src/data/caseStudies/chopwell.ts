@@ -456,7 +456,7 @@ export const chopwell: CaseStudy = {
         {
           type: 'button',
           label: 'Open the interactive prototype in Figma',
-          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g?node-id=151-8230&starting-point-node-id=151%3A8230',
+          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g/LearnFlix-%E2%80%94-Website---Product-Design?node-id=240-1037&scaling=min-zoom&content-scaling=fixed&page-id=151%3A8230&starting-point-node-id=240%3A1037&show-proto-sidebar=1',
         },
         {
           type: 'gallery',

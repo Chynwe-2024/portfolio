@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ProjectSummary } from '../../data/caseStudies'
-import { mailto } from '../../data/site'
+import { emailHref } from '../../data/site'
 import type { CaseStudy } from '../../types/caseStudy'
 import { Button } from '../Button'
 import { Reveal } from '../Reveal'
@@ -113,7 +113,7 @@ export function CaseStudyView({ study, next, total }: { study: CaseStudy; next: 
             <Button to={`/work/${next.slug}`} variant="light">
               View next project
             </Button>
-            <Button href={mailto} variant="light">
+            <Button href={emailHref} variant="light">
               Email me about a project
             </Button>
           </div>

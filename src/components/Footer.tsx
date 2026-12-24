@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { mailto, navItems, profile } from '../data/site'
+import { emailHref, navItems, profile } from '../data/site'
 
 const pageLinks = navItems.filter((n) => n.id !== 'contact')
 
@@ -17,7 +17,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-10 gap-y-10 sm:flex sm:gap-[72px]">
             <div className="col-span-2 flex flex-col gap-3">
               <p className="label text-coral">Contact</p>
-              <a href={mailto} className="text-[17px] leading-[1.5] hover:text-coral">
+              <a href={emailHref} target="_blank" rel="noreferrer" className="text-[17px] leading-[1.5] hover:text-coral">
                 {profile.email}
               </a>
               <p className="text-[17px] leading-[1.5]">{profile.location}</p>
