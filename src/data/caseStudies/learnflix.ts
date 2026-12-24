@@ -506,7 +506,7 @@ export const learnflix: CaseStudy = {
         {
           type: 'button',
           label: 'Open the interactive prototype in Figma',
-          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g/LearnFlix-%E2%80%94-Website---Product-Design?node-id=9-3&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=9%3A3&show-proto-sidebar=1',
+          href: 'https://www.figma.com/proto/FHfIDGooYoPTiU40KGf14g/LearnFlix-%E2%80%94-Website---Product-Design?node-id=9-3&t=u66zRnWzN7bBz3sq-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=9%3A3&show-proto-sidebar=1',
         },
         // These four mockups are identical in Figma to the Feature 01/03 mockups, so the same exports are reused.
         {
